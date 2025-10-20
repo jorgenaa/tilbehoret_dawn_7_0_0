@@ -1,0 +1,156 @@
+{% style %}
+    .page-customized {
+        margin: 2rem auto;
+        min-height: 100vh;
+    }
+
+    .row {
+        display: flex;
+    }
+
+    .my-2 {
+        margin: 2rem 0;
+    }
+
+
+    .text-center {
+        text-align: center;
+    }
+
+    .main-heading--color {
+       color: #8F6201;
+    }
+    .accordion {
+        overflow: hidden;
+        margin: 0 auto;
+    }
+
+    .accordion--width {
+        max-width: 650px;
+    }
+
+    .accordion-header {
+        font-size: 20.8px;
+        display: flex;
+        justify-content: space-between;
+        padding: 1.5rem;
+        width: 100%;
+        background-color: #121212;
+        border: none;
+        outline: none;
+        border-bottom: 1px solid white;
+        color: white;
+        cursor: pointer;
+    }
+
+    .accordion-header--active.active, .accordion-header--hover:hover {
+        background-color: #121212;
+        color: #B39619;
+    }
+
+    .accordion-header--active.active i {
+        transform: rotate(180deg);
+        transition: all 0.2s ease-in-out;
+    }
+
+    .accordion-body {
+        padding: 0rem 1rem;
+        color: #121212;
+        background-color: white;
+        max-height: 0;
+        min-height: 0;
+        overflow: hidden;
+        transition: all 0.2s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        align-content: center;
+    }
+
+    .accordion-body p {
+        margin: 0rem; 
+    }
+
+    .accordion-body.active {
+        max-height: 50em;
+        height: 100%;
+        min-height: 5em;
+        padding: 1.5rem 1rem;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .accordion-icon {
+        color: white;
+    }
+
+{% endstyle %}
+
+<div class="page-width page-customized">
+    <h1 class="main-page-title page-title h0 main-heading--color text-center">Ofte stilte spørsmål</h1>
+    <div class="accordion accordion--width" id="accordionFAQ">
+        {% for block in section.blocks %}
+            <div class="accordion-item">
+                <button class="accordion-header accordion-header--active accordion-header--hover" id="collapse-header-{{ block.id }}">
+                    {{ block.settings.title }}<i class="accordion-icon">{% render 'icon-angle-down' %}</i>
+                </button>
+                <div class="accordion-body">
+                    {{ block.settings.answer }} 
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+ {% javascript %}
+    const accordion_btns = document.querySelectorAll(".accordion-header");
+    const accordion_contents = document.querySelectorAll(".accordion-body");
+
+    accordion_btns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+        accordion_contents.forEach((accordion) => {
+        if (
+            e.target.nextElementSibling !== accordion &&
+            accordion.classList.contains("active")
+        ) {
+            accordion.classList.remove("active");
+            accordion_btns.forEach((btn) => btn.classList.remove("active"));
+        }
+        });
+
+        const panel = btn.nextElementSibling;
+        panel.classList.toggle("active");
+        btn.classList.toggle("active");
+    });
+    });
+
+    window.onclick = (e) => {
+    if (!e.target.matches(".accordion-header")) {
+        accordion_btns.forEach((btn) => btn.classList.remove("active"));
+        accordion_contents.forEach((acc) => accordion.classList.remove("active"));
+    }
+    };
+ {% endjavascript %}
+
+{% schema %}
+    {
+        "name": "FAQ",
+        "blocks": [
+            {
+                "name": "FAQ Items",
+                "type": "faq",
+                "settings": [
+                    {
+                        "type": "text",
+                        "id": "title",
+                        "label": "Title",
+                        "default": "FAQ Title Example"
+                    },
+                    {
+                        "type": "richtext",
+                        "id": "answer",
+                        "label": "Answer"
+                    }
+                ]
+            }
+        ]
+    }
+{% endschema %}

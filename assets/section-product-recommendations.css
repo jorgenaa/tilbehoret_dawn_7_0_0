@@ -1,0 +1,9 @@
+.product-recommendations {
+  display: block;
+  border-top: 0.1rem solid rgba(var(--color-foreground), .09);
+}
+
+.product-recommendations__heading {
+  margin: 0 0 3rem;
+  text-align: center;
+}

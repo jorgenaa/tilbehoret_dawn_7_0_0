@@ -1,0 +1,69 @@
+{% comment %}
+  Reduce below value if you need the back to the top button to appear higher up on the page.
+  That value is in pixels.
+{% endcomment %}
+{% assign vertical_offset_for_trigger = 500 %}
+
+{% comment %}
+  Vertical offset from bottom of browser for the position of the button.
+{% endcomment %}
+{% assign position_from_bottom = '2rem' %}
+
+<a id="BackToTop" href="#" title="Back to the top" class="back-to-top hide">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="white">
+    <path d="M34.9 289.5l-22.2-22.2c-9.4-9.4-9.4-24.6 0-33.9L207 39c9.4-9.4 24.6-9.4 33.9 0l194.3 194.3c9.4 9.4 9.4 24.6 0 33.9L413 289.4c-9.5 9.5-25 9.3-34.3-.4L264 168.6V456c0 13.3-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24V168.6L69.2 289.1c-9.3 9.8-24.8 10-34.3.4z"/>
+</svg>
+</a>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    bottom: {{ position_from_bottom }};
+    right: 2rem;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #121212;
+    font-size: 22px;
+    padding: 0.25em 0.5em 0;
+    z-index: 60000;
+  }
+  .back-to-top i {
+    vertical-align: middle;
+  }
+ 
+  .back-to-top:hover {
+    text-decoration: none;
+    background-color: #8F6201;
+    opacity: 1;
+  }
+  .hide {
+    display: none!important;
+  }
+</style>
+<script>
+    (function() {
+    function trackScroll() {
+        var scrolled = window.pageYOffset;
+        var coords = {{ vertical_offset_for_trigger }};
+
+        if (scrolled > coords) {
+        goTopBtn.classList.remove('hide');
+        }
+        if (scrolled < coords) {
+        goTopBtn.classList.add('hide');
+        }
+    }
+
+    function backToTop() {
+        if (window.pageYOffset > 0) {
+        window.scrollBy(0, -80);
+        setTimeout(backToTop, 0);
+        }
+    }
+
+    var goTopBtn = document.querySelector('.back-to-top');
+
+    window.addEventListener('scroll', trackScroll);
+    goTopBtn.addEventListener('click', backToTop);
+    })();
+</script>
